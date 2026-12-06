@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Great Fortune-Telling Dog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scene">
+
+    <button id="dice-btn" aria-label="Dice roll">
+        <img class="normal" src="assets/new_dice.png" alt="Dice roll">
+        <img class="hover" src="assets/new_dice_select.png" alt="">
+    </button>
+
+    <div id="character-wrap">
+      <div id="bubble" class="hidden">
+        <img id="bubble-img" src="assets/textbubble1.png" alt="bubble">
+        <span id="bubble-text"></span>
+      </div>
+        <img id="character" src="assets/newdog.png" alt="Dog fortune teller">
+    </div>
+
+    <button id="fortune-btn" aria-label="Fortune">
+        <img class="normal" src="assets/new_fortune.png" alt="Fortune">
+        <img class="hover" src="assets/new_fortune_select.png" alt="">
+    </button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
