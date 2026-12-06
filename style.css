@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: url("assets/bg_png.png") center / cover no-repeat;
+  overflow: hidden;
+}
+
+#scene {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+
+#dice-btn,
+#fortune-btn {
+  position: absolute;
+  top: 40%; 
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+#dice-btn    { left: 12vw; }
+#fortune-btn { right: 10vw; }
+
+#character-wrap {
+  position: relative;
+  pointer-events: none;
+}
+
+#character {
+  display: block;
+  height: 90vh;
+  width: auto;
+}
+
+
+#bubble {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 700;
+  margin-left: -350px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#bubble img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#bubble-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10% 14% 0;
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: #222;
+  z-index: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0) rotate(-8deg); }
+  70%  { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%      { transform: translate(6px, -8px) rotate(2deg); }
+  50%      { transform: translate(0, -12px) rotate(0deg); }
+  75%      { transform: translate(-6px, -6px) rotate(-2deg); }
+}
+
+#bubble.show {
+  animation:
+    pop-in 0.4s ease-out forwards,
+    float 3s ease-in-out 0.4s infinite;
+}
+
+button img {
+  display: block;
+  width: 22vw;
+  height: auto;
+}
+button .hover {
+  display: none;
+}
+
+button:hover .normal {
+  display: none;
+}
+
+button:hover .hover {
+  display: block;
+}
+
+button:hover:not(:disabled) {
+  animation: bounce 0.35s ease-out forwards;
+}
+
+button.popping {
+  animation: pop-out 0.25s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0) rotate(-20deg); }
+  35%  { transform: scale(1.4) rotate(8deg); }
+  60%  { transform: scale(0.9) rotate(-4deg); }
+  80%  { transform: scale(1.05) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(1px, -3px) rotate(0.6deg); }
+}
+
+#bubble.show {
+  animation:
+    pop-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) forwards,
+    float 2.5s ease-in-out 0.3s infinite;
+}
+
+@keyframes button-return {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+button.returning {
+  animation: button-return 0.3s ease-out;
+}
+
+@keyframes pop-out {
+  0%   { transform: scale(1); opacity: 1; }
+  40%  { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+button.popping {
+  animation: pop-out 0.25s ease-in forwards;
+  pointer-events: none;
+}
